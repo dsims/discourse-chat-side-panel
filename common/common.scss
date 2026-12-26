@@ -1,0 +1,251 @@
+:root {
+  --chat-sidebar-panel-width: #{$default_width}px;
+}
+
+.chat-sidebar-panel__sentinel {
+  display: none;
+}
+
+.c-navbar__dock-sidebar-button .d-icon {
+  transform: scaleX(-1);
+}
+
+body.chat-sidebar-panel-resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+
+body.chat-sidebar-panel-open:not(.has-full-page-chat) {
+  #main-outlet-wrapper {
+    // Increase max-width to match padding-right (same pattern Discourse uses
+    // for its left sidebar) so main content keeps its full --d-max-width on
+    // wide screens and leaves breathing room before the chat panel border.
+    max-width: calc(
+      var(--d-max-width, 1110px) + var(--chat-sidebar-panel-width) + 1rem
+    );
+    padding-right: calc(var(--chat-sidebar-panel-width) + 1rem);
+  }
+
+  &.has-sidebar-page #main-outlet-wrapper {
+    max-width: calc(
+      var(--d-sidebar-width) + var(--d-max-width, 1110px) +
+        var(--chat-sidebar-panel-width) + 1rem
+    );
+  }
+
+  // Adapt topic list columns to the list's own available width (responding to
+  // window size, left sidebar state, and live chat panel resizing).
+  #list-area {
+    container-type: inline-size;
+  }
+
+  @container (width < 920px) {
+    .topic-list .views {
+      display: none;
+    }
+  }
+
+  @container (width < 800px) {
+    .topic-list .posters {
+      display: none;
+    }
+  }
+}
+
+.chat-sidebar-panel {
+  position: fixed;
+  top: var(--header-offset, 4em);
+  right: 0;
+  z-index: z("dropdown") - 1;
+  display: flex;
+  width: var(--chat-sidebar-panel-width);
+  height: calc(100vh - var(--header-offset, 4em));
+  height: calc(100dvh - var(--header-offset, 4em));
+  background: var(--secondary);
+  border-left: 1px solid var(--content-border-color, var(--primary-low));
+  box-shadow: 0 0 4px rgb(0 0 0 / 0.125);
+  box-sizing: border-box;
+  contain: layout style;
+
+  &.--above-composer {
+    height: calc(
+      100vh - var(--header-offset, 4em) - var(--composer-height, 0px)
+    );
+    height: calc(
+      100dvh - var(--header-offset, 4em) - var(--composer-height, 0px)
+    );
+  }
+
+  &__resizer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    z-index: 2;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 3px;
+      width: 2px;
+      background: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    &:hover::after,
+    &:focus-visible::after,
+    body.chat-sidebar-panel-resizing &::after {
+      background: var(--tertiary);
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .c-navbar {
+    align-items: center;
+  }
+
+  &__channel-trigger,
+  &__subview-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.25rem 0.4rem;
+  }
+
+  &__channel-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.--static {
+      padding: 0.25rem 0.4rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+  }
+
+  &__channel-caret {
+    flex-shrink: 0;
+    font-size: var(--font-down-1);
+    color: var(--primary-medium);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+
+    .chat-channel,
+    .chat-thread {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      height: 100% !important;
+    }
+
+    .empty-state__container {
+      margin: auto;
+      padding: 1.5rem;
+    }
+
+    // Match Discourse's narrow .chat-drawer constraints for embedded chat UI.
+    .chat-channel-preview-card {
+      margin-inline: var(--space-4);
+      max-width: calc(100% - var(--space-8));
+    }
+
+    .chat-selection-management {
+      flex-direction: column;
+    }
+
+    .chat-notices .chat-notice {
+      min-width: 0;
+      border-radius: 0;
+    }
+
+    .chat-message .onebox:not(img) {
+      width: 85%;
+      max-width: 100%;
+      margin: 0.5em 0;
+      border: 2px solid var(--primary-low);
+
+      header {
+        margin-bottom: 0.5em;
+      }
+
+      .onebox-body {
+        grid-template-rows: auto auto auto;
+        overflow: auto;
+      }
+
+      h3,
+      h4 {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      pre {
+        display: flex;
+        max-height: 150px;
+      }
+    }
+  }
+
+  &__browse-btn {
+    margin-top: 0.75rem;
+  }
+}
+
+.chat-sidebar-panel__channel-trigger,
+.chat-sidebar-panel__channel-item {
+  .chat-channel-title__category-badge .d-icon,
+  .chat-channel-icon .d-icon {
+    color: inherit;
+  }
+}
+
+.chat-sidebar-panel__channel-item {
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  &.--active {
+    background: var(--tertiary-low);
+    font-weight: 600;
+  }
+}
+
+.fk-d-menu[data-identifier="chat-sidebar-channel-switcher"] {
+  .fk-d-menu__inner-content {
+    max-width: 300px;
+    max-height: min(420px, 65vh);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-sidebar-panel__resizer::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Discourse Chat Side Panel",
+  "component": true,
+  "about_url": "https://github.com/dsims/discourse-chat-side-panel",
+  "license_url": "https://github.com/dsims/discourse-chat-side-panel/blob/main/LICENSE",
+  "authors": "dsims",
+  "theme_version": "0.0.1",
+  "minimum_discourse_version": "2026.12.0",
+  "assets": {}
+}

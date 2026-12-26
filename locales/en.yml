@@ -1,0 +1,22 @@
+en:
+  theme_metadata:
+    description: "Adds a docked, resizable right-hand Side Panel in addition to Discourse's standard chat modes."
+    settings:
+      default_open: "Open the chat side panel automatically on desktop for first-time logged-in visitors."
+      default_open_for_anon: "Open the chat side panel automatically on desktop for logged-out visitors (requires public anonymous chat)."
+      show_header_icon_for_anon: "Show the header chat toggle icon for logged-out visitors when public anonymous chat is enabled."
+      default_channel_id: "Default public channel ID to open in the side panel (0 uses the first available channel)."
+      default_width: "Default side panel width in pixels."
+      min_width: "Minimum user-resizable side panel width in pixels."
+      max_width: "Maximum user-resizable side panel width in pixels."
+      min_viewport_width: "Minimum desktop viewport width in pixels for side panel mode to activate."
+      allow_resize: "Allow users to drag-resize the side panel width."
+  chat_sidebar:
+    toggle_sidebar: "Toggle chat side panel"
+    dock_to_sidebar: "Dock to side panel"
+    pop_out_drawer: "Open as floating drawer"
+    close: "Hide chat side panel"
+    resize_handle: "Resize chat side panel"
+    switch_channel: "Switch channel"
+    empty_title: "No chat channels"
+    empty_body: "Join a chat channel to start chatting here."
